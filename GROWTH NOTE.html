@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>학생 성장 노트 · 인쇄용</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 학생 성장 노트 · 인쇄용 (A4 세로 한 쪽) — 11월 Monthly Report(학부모 리포트)와 같은 모양으로 맞춘 판. 칸 구성과 판정 기준은 앞 판(학생성장노트_인쇄용_2026-12.html)과 같음
+   COLOUR  흰 바탕 · 글자는 먹 100% · 주황 #FF9445 하나(손으로 넣는 표시, 이번 달 값). 회색은 줄 · 바탕 · 고르지 않은 칸에만
+   TYPE    Pretendard 400 · 600 · 700(맨 위 제목 · 큰 숫자만 800). 제목 24 · 큰 숫자 17.5 · 덩어리 제목 10.5 · 본문 9.5 · 잔글씨 8.5 (pt) = Monthly Report 인쇄본과 같은 비율. 자세한 규칙은 아래 '종이' 주석
+   SHAPE   회색 폴더 탭 머리 · 옅은 줄 · 회색 동그라미 번호 · 둥근 글상자(리포트 '선생님 한마디'와 같은 모양). 굵은 검정 줄 · 바탕색 칸 · 청록 없음 */
+:root{color-scheme:light;
+ --ink:#000000;--dim:#8C8C8C;--rule:#595959;--line:#ADADAD;--line2:#CFCFCF;--wl:#737373;--bg2:#EBEBEB;--sel:#E6E6E6;
+ --acc:#FF9445;--tint:#FFD4B5;--acc-p:#F58A3A;--acc-t:#FF7A17;--val:#333333;
+ --s-ink:#1A1C20;--s-t2:#555D6D;--s-t3:#6E737C;--s-l1:#EEEFF1;--s-l2:#DCDEE3;--s-bg1:#F7F8F9;--s-bg2:#F3F4F5;
+ --top:.3mm solid var(--rule);--row:.25mm solid var(--line);
+ --font:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+@page{size:A4;margin:7mm}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--s-ink);font:16px/1.6 var(--font);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--s-ink);outline-offset:2px;border-radius:8px}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px 64px}
+
+/* 위쪽 막대와 안내: 화면에서만 보이고 인쇄되지 않음 (리포트 화면과 같은 부품) */
+.top{display:flex;align-items:center;gap:8px;min-height:60px;border-bottom:1px solid var(--s-l1)}
+.brand{display:flex;align-items:baseline;gap:10px;white-space:nowrap;margin-right:auto}
+.brand b{font-size:18px;font-weight:800;letter-spacing:-.03em}
+.brand span{font-size:14px;color:var(--s-t2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--s-l2);background:#fff;font-size:15px;font-weight:600;color:var(--s-ink);white-space:nowrap;text-decoration:none}
+.btn:hover{background:var(--s-bg1)}
+.btn-p{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;padding:0 24px}
+.btn-p:hover{background:var(--acc-p)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;padding-block:14px}
+.pill{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--s-l2);background:#fff;color:var(--s-t2);font-size:14px;font-weight:500;white-space:nowrap}
+.pill small{font-size:13px;color:var(--s-t3);margin-left:6px}
+.pill[aria-pressed=true]{background:var(--val);border-color:var(--val);color:#fff;font-weight:700}
+.pill[aria-pressed=true] small{color:#D6D8DC;font-weight:500}
+.pill:hover:not([aria-pressed=true]){background:var(--s-bg1)}
+.seg{display:inline-flex;border:1px solid var(--s-l2);border-radius:999px;padding:3px;background:#fff;margin-right:8px}
+.seg button{height:30px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:14px;font-weight:500;color:var(--s-t2);white-space:nowrap}
+.seg button[aria-pressed=true]{background:#F2F4F6;color:var(--s-ink);font-weight:700}   /* 모드 = 회색, 값(학생) = #333 + 흰 글자 */
+.help{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;font-size:14px;color:var(--s-t2);margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid var(--s-l1)}
+.help .legend{color:var(--s-ink)}
+.guide{flex-basis:100%}
+.guide summary{width:max-content;cursor:pointer;font-weight:600;color:var(--s-ink)}
+.guide ul{margin:8px 0 0;padding-left:20px}
+.guide li{margin:3px 0}
+.guide b{font-weight:600;color:var(--s-ink);margin-right:6px}
+.step{display:inline-flex;align-items:center}
+.step b{min-width:104px;text-align:center;color:var(--s-ink);font-size:16px;font-weight:700}
+.ib{width:36px;height:36px;display:inline-grid;place-items:center;border:0;border-radius:12px;background:none;color:var(--s-t2);font-size:22px;line-height:1}
+.ib:hover{background:var(--s-bg2);color:var(--s-ink)}
+
+/* ---------- 종이: 실제 크기(mm · pt)로 그리고 화면에서는 조금 키워 보여 줌 ----------
+   인쇄 글자 규칙 (2026-12-22 글자 다시 잡음)
+   · 글자는 모두 먹 100%(#000). 회색 글자는 프린터가 망점으로 찍어 획이 흐려지므로 '고르지 않은 칸'에만 씀. 위계는 크기와 굵기로만 냄
+   · 크기(Monthly Report 인쇄본 비율): 제목 24 · 큰 숫자 17.5 · 이름 15 · 덩어리 제목 10.5 · 본문 9.5 · 고르는 칸 9 · 잔글씨 8.5 (pt). 8.5 아래 없음
+   · 굵기: 400 미리 찍힌 글 · 600 칸 이름과 적어 넣은 글 · 700 덩어리 제목과 숫자 · 800 맨 위 제목과 큰 숫자(리포트와 같음. 11pt 아래에서는 획이 뭉쳐 쓰지 않음)
+   · 자간: 큰 글자는 조이고(24pt -.03em · 17.5pt -.02em · 15pt -.015em · 10.5pt -.01em) 본문은 0, 잔글씨는 +.01em으로 풀어 줌
+   · 행간: 여러 줄 본문 1.5 · 고르는 칸 1.5 · 잔글씨 1.45 · 한 줄짜리 이름표 1.2~1.3
+   · 줄: 덩어리 윗줄 #595959, 칸 줄 #ADADAD, 손으로 적는 밑줄 #737373. 크롬 인쇄는 1px(0.75pt)보다 가는 줄을 못 그려서 굵기 대신 농도로 나눔 */
+.pages{display:flex;flex-direction:column;align-items:center}
+.page{display:flex;flex-direction:column;width:210mm;min-height:297mm;padding:7mm;--in:5mm;background:#fff;border:1px solid var(--s-l2);color:var(--ink);font-size:9.5pt;line-height:1.45;font-weight:400;letter-spacing:0;font-variant-numeric:tabular-nums;font-kerning:normal;text-rendering:optimizeLegibility;zoom:1.12}
+.page small{font-size:8.5pt;font-weight:400;letter-spacing:.01em;color:inherit}
+/* 리포트처럼 회색 탭이 본문보다 양옆으로 5mm씩 넓고, 제목 · 달 · 본문의 왼쪽 끝이 한 줄에 섬 (종이 여백 7mm + 안쪽 5mm → 본문 너비는 186mm 그대로) */
+.page>:not(.p-hd){margin-left:var(--in);margin-right:var(--in)}
+.ink{font-weight:600}   /* 작성 예시 · 자동 채움에서 '적어 넣은 값': 미리 찍힌 글(400)보다 굵게 */
+.ln{display:inline-block;border-bottom:.25mm solid var(--wl);min-width:20mm;height:1.4em;vertical-align:bottom;text-align:center}
+.ln.s{min-width:9mm}.ln.xs{min-width:4.6mm}.ln.m{min-width:15mm}
+/* 표시 칸: 빈 동그라미. 고른 칸은 주황 확인 표시, 고르지 않은 칸은 흐리게 */
+.cb{flex:none;display:inline-block;width:3.2mm;height:3.2mm;border:.3mm solid var(--ink);border-radius:50%;position:relative;background:#fff}
+.cb.on{background:var(--acc);border-color:var(--acc)}
+.cb.on::after{content:"";position:absolute;left:.78mm;top:.22mm;width:.62mm;height:1.3mm;border:solid #fff;border-width:0 .38mm .38mm 0;transform:rotate(45deg)}
+.opt{display:inline-flex;align-items:center;gap:1mm;white-space:nowrap}
+.opt.on{font-weight:700}.opt.dim{color:var(--dim)}.opt.dim .cb{border-color:var(--line)}
+
+/* 머리: Monthly Report 인쇄본의 회색 폴더 탭과 같은 비율 — 제목 24pt 800(리포트의 이름 자리) · 왼쪽 위 굴림 9mm · 아래 띠 9.2mm · 어깨 기울기 171:110.
+   탭 = 제목, 탭 오른쪽 흰 자리 = 이름 · 반, 아래 띠 = 달 */
+.p-hd{position:relative;isolation:isolate;display:grid;grid-template-columns:var(--tw) minmax(0,1fr);grid-template-rows:14.2mm 9.2mm;--tw:61mm}
+.tab-bg{position:absolute;inset:0;z-index:-1}
+.tab-bg::before{content:"";position:absolute;left:0;top:0;width:var(--tw);height:14.6mm;background:var(--bg2);border-top-left-radius:9mm}
+.tab-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9.2mm;background:var(--bg2);border-top-right-radius:9mm}
+.tab-bg svg{position:absolute;left:calc(var(--tw) - .2mm);top:0;width:22.7mm;height:14.6mm;fill:var(--bg2)}
+.hd-l{grid-column:1;grid-row:1;padding:4.1mm 0 0 var(--in)}
+.page h1{margin:0;font-size:24pt;line-height:1.1;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.hd-r{grid-column:2;grid-row:1;display:flex;align-items:flex-end;justify-content:flex-end;gap:5mm;padding:0 var(--in) 2.3mm 0}
+.hd-r .f{display:flex;align-items:flex-end;gap:2mm;font-size:9.5pt;line-height:1.3;font-weight:600;white-space:nowrap}
+.hd-r .ln{height:7.4mm;min-width:38mm;padding:0 1.2mm;text-align:left;font-size:15pt;line-height:7mm}
+.hd-r .ln.c{min-width:24mm}
+.hd-r .ink{font-weight:700;letter-spacing:-.015em}
+.meta{grid-column:1/-1;grid-row:2;display:flex;align-items:center;padding:0 var(--in);font-size:9.5pt;white-space:nowrap}
+.meta b{font-weight:700}
+.meta>span+span::before{content:"";display:inline-block;width:.25mm;height:3mm;background:var(--wl);margin:0 3mm;vertical-align:-.3mm}
+.meta em{margin-left:auto;font-style:normal;font-size:8.5pt;letter-spacing:.01em}
+
+/* 학생 칸: 칸 이름(600) + 적는 자리 */
+.p-info{display:grid;grid-template-columns:17mm 21mm 24.5mm 27mm 20.5mm minmax(0,1fr);margin-top:1mm}
+.p-info>*{display:flex;align-items:center;min-height:7.2mm;border-bottom:var(--row)}
+.p-info .lb{font-weight:600;padding:0 2mm 0 .8mm;white-space:nowrap}
+.p-info .lb.sep{padding-left:0}
+.p-info .lb.sep::before{content:"";flex:none;width:.25mm;height:3.2mm;background:var(--line);margin-right:2.6mm}
+.p-info .v{justify-content:space-between;gap:3mm;min-width:0;padding:0 2.5mm 0 .5mm;font-size:10pt}
+.p-info .wide{grid-column:2/-1}
+.p-info small{white-space:nowrap}
+
+/* 덩어리 제목: 회색 동그라미 번호 + 제목(700) + 쓰는 법(잔글씨 400) */
+.page h2{display:flex;align-items:center;font-size:10.5pt;line-height:1.25;font-weight:700;letter-spacing:-.01em;white-space:nowrap;margin:2.6mm 0 1.2mm}
+.page h2 small{margin-left:2.6mm}
+.page h2 small.r{margin-left:auto;padding-left:3mm}
+.no{display:inline-grid;place-items:center;flex:none;width:4.6mm;height:4.6mm;border-radius:50%;background:var(--sel);font-size:8.5pt;font-weight:700;letter-spacing:0;margin-right:1.6mm}
+
+/* 1 · 2 · 3 이번 달 기록: 세 칸의 윗줄과 아래 끝이 한 줄 */
+.p-top{display:grid;grid-template-columns:42mm minmax(0,1fr) 56mm;gap:0 6mm}
+.p-top>div{display:flex;flex-direction:column;min-width:0}
+.p-kpi{flex:1;display:grid;grid-template-rows:repeat(4,1fr);border-top:var(--top)}
+.p-kpi>div{display:grid;grid-template-columns:auto 1fr;align-content:center;align-items:end;border-bottom:var(--row);padding:0 .6mm}
+.p-kpi b{font-weight:600;line-height:1.3;padding-bottom:.7mm}
+.p-kpi .big{display:flex;justify-content:flex-end;align-items:flex-end;gap:1mm;font-weight:700;line-height:1.3}
+.p-kpi .big>span{margin-bottom:.1mm}
+.p-kpi .n{min-width:13mm;height:6.6mm;border-bottom:.25mm solid var(--wl);text-align:center;font-size:17.5pt;line-height:6.6mm;letter-spacing:-.02em}   /* 리포트 숫자 비율: 본문의 두 배 · 800, 단위는 본문 크기 700 */
+.p-kpi .n .ink{font-weight:800}
+.p-kpi .sub{grid-column:1/-1;font-size:8.5pt;line-height:1.5;letter-spacing:.01em;white-space:nowrap}
+.page table{width:100%;border-collapse:collapse;table-layout:fixed}
+.page>table{width:calc(100% - 2*var(--in))}
+.page th,.page td{padding:1mm 1.8mm;text-align:left;font-weight:400}
+.page th{height:6mm;padding-top:0;padding-bottom:0;font-size:8.5pt;font-weight:600;letter-spacing:.01em}
+.p-sc{border-top:var(--top)}
+.p-sc th{border-bottom:var(--row);white-space:nowrap}
+.p-sc td{height:8.25mm;line-height:1.2;padding-top:.3mm;padding-bottom:.3mm;border-bottom:var(--row)}
+.p-sc th:first-child,.p-sc td:first-child{padding-left:.6mm}
+.p-sc td:first-child{font-weight:700}
+.p-sc th:not(:first-child),.p-sc td:not(:first-child){text-align:center;padding-left:.5mm;padding-right:.5mm}
+.p-sc td small{display:block;line-height:1.25;letter-spacing:0;white-space:nowrap}   /* 가장 긴 설명이 칸에 딱 맞아서 여기만 자간 0 */
+.p-sc .ink{font-size:11pt;font-weight:800}
+.p-sc td:nth-child(3) .ink{font-size:9.5pt;font-weight:700}   /* 지난달 대비는 한 단계 작게 */
+.dot{display:inline-block;width:3mm;height:1.7mm;border-radius:.85mm;background:var(--acc);margin-right:1.1mm;vertical-align:.1mm}   /* 리포트 Learning 분석의 '이번 달' 표시 */
+.ring{display:inline-block;min-width:10mm;background:var(--tint);border-radius:999px;padding:.25mm 1.6mm;box-shadow:inset 0 0 0 .35mm var(--acc)}   /* 5점 넘게 내려간 칸: 달력의 '두 권 이상'과 같은 표시(옅은 주황 + 테두리) */
+/* 제목 옆 보기: 표시가 무슨 뜻인지 */
+.lg{display:inline-block;width:2.9mm;height:2.9mm;border-radius:50%;background:var(--tint);vertical-align:-.5mm;margin-right:1mm}
+.lg:not(:first-child){margin-left:2.8mm}
+.lg.two{box-shadow:inset 0 0 0 .35mm var(--acc)}
+.lg.pill{width:5.4mm;border-radius:999px}
+.p-cal{flex:1;display:grid;grid-template-columns:repeat(7,1fr);border-top:var(--top);border-bottom:var(--row)}
+.p-cal>*{display:grid;place-items:center;position:relative}
+.p-cal .h{height:6mm;font-size:8.5pt;font-weight:600;letter-spacing:.01em;border-bottom:var(--row)}
+.p-cal .d{min-height:6.2mm;line-height:1.2;isolation:isolate}
+/* 읽은 날 = 날짜 뒤에 옅은 주황 원(글자는 검정 굵게), 두 권 이상 = 같은 원에 주황 테두리. 크기가 모두 같아 옆 칸과 부딪히지 않고, 숫자는 늘 검정이라 흑백으로 뽑아도 읽힘.
+   겹동그라미(◎)는 8mm 칸 안에서 두 자리 숫자를 감싸면 옆 칸과 닿아서 쓰지 않음. 빈 양식에 손으로 칠 때는 ○ · ◎ 그대로 */
+.p-cal .on{font-weight:700}
+.p-cal .on::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:5.6mm;height:5.6mm;margin:-2.8mm 0 0 -2.8mm;border-radius:50%;background:var(--tint)}
+.p-cal .two::before{box-shadow:inset 0 0 0 .5mm var(--acc)}
+
+/* 4 살펴볼 점과 지도 방향: 한 줄 = 방향 하나. 오른쪽에 ✓가 있는 줄의 왼쪽이 이번 달 방향, 아래 줄일수록 먼저 */
+.p-mx{border-top:var(--top)}
+.p-mx .r{display:grid;grid-template-columns:38mm minmax(0,1fr);border-bottom:var(--row)}
+.p-mx .dr{display:flex;align-items:center;gap:1.7mm;font-weight:700;padding:0 1.6mm 0 .6mm;white-space:nowrap}
+.p-mx .ev{display:grid;grid-template-columns:1fr 1fr 1.16fr;gap:0 2mm;align-items:start;padding:1.35mm 0 1.35mm 3mm;border-left:.25mm solid var(--line2)}
+.p-mx .ev p{display:flex;align-items:flex-start;gap:1.5mm}
+.p-mx .ev p.on{font-weight:700}
+.p-mx .ev p.dim{color:var(--dim)}.p-mx .ev p.dim .cb{border-color:var(--line)}   /* 자동 채움: 숫자로 따져 해당 없는 칸은 흐리게, 손으로 볼 칸만 진하게 */
+.p-mx .ev .cb{margin-top:.74mm}
+.p-mx .ev .full,.p-mx .ev .none{grid-column:1/-1}
+.p-mx .ink{white-space:nowrap;font-weight:700}
+.p-mx .on .nm{background:var(--val);color:#fff;border-radius:999px;padding:.4mm 2.4mm .45mm;font-size:9pt}   /* 고른 방향 = 리포트의 고른 칩(#333 + 흰 글자) */
+.p-mx .off .dr{color:var(--dim)}.p-mx .off .dr .cb{border-color:var(--line)}
+
+/* 5 주마다 적기: 종이에 남는 높이는 이 표가 다 씀. 줄 높이(--rh)는 fitPaper()가 고르게 잡고, 그래도 남는 틈은 줄마다 똑같이 나눠 가짐
+   칸 비율을 바꾸면 방향 네 칸 · 결과 세 칸이 넘칠 수 있음(9pt 기준 네 칸 42.6mm · 세 칸 39.9mm가 필요, 지금 칸은 43.8 · 42mm) */
+.wk{flex:1 0 auto;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,21.5fr) minmax(0,21.5fr) minmax(0,25.5fr) minmax(0,24.5fr);grid-template-rows:min-content;grid-auto-rows:auto;align-content:stretch;border-top:var(--top)}
+.wk thead,.wk tbody,.wk tr{display:contents}
+.wk th,.wk td{border-right:var(--row);border-bottom:var(--row)}
+.wk th:last-child,.wk td:last-child{border-right:0}
+.wk th{display:flex;align-items:center}
+.wk th:first-child{padding-left:.8mm}
+.wk td{min-height:var(--rh,10.8mm);padding:1.1mm 1.8mm 1mm;line-height:1.5;text-wrap:pretty}   /* 마지막 줄에 한 낱말만 남지 않게 */
+.wk td b{display:block;line-height:1.35;font-weight:700}
+.wk td:first-child{padding-left:.8mm;padding-right:.6mm;white-space:nowrap}
+.wk small{display:block;line-height:1.45}
+.wk .opts,.wk .l1{display:flex;white-space:nowrap;font-size:9pt;line-height:1.5}
+.wk .opts{gap:0 1.3mm}
+.wk .l1{justify-content:space-between;gap:1mm}
+.wk .wr{display:block;margin-top:.7mm}
+.wk .dt{display:flex;align-items:flex-end;gap:.6mm;margin-top:.5mm}   /* 빈 줄의 날짜 칸: 월 / 일 */
+.wk .dt i{width:3.4mm;height:3.6mm;border-bottom:.25mm solid var(--wl)}
+.p-rec{display:grid;grid-template-columns:24mm minmax(0,1fr) auto auto auto;align-items:center;column-gap:4.5mm;min-height:7.2mm;border-bottom:var(--row);white-space:nowrap}
+.p-rec b{font-weight:700;padding-left:.8mm}
+.p-rec .f{display:flex;align-items:flex-end;gap:1.5mm}
+.p-rec .f .ln{flex:1;text-align:left;padding-left:2mm}
+/* 적힌 글이 많아 한 쪽이 빠듯하면 fitPaper()가 tight를 붙여 조금 촘촘하게 (그래도 9pt · 1.36 아래로는 안 내림) */
+.page.tight h2{margin-top:1.9mm;margin-bottom:1mm}
+.page.tight .p-info>*{min-height:6.9mm}
+.page.tight .p-sc td{height:7.9mm;padding-top:.1mm;padding-bottom:.1mm}
+.page.tight .p-kpi .n{height:6.2mm;line-height:6.2mm;font-size:16.5pt}
+.page.tight .p-mx .ev{padding-top:1mm;padding-bottom:1mm}
+.page.tight .wk td{min-height:var(--rh,9.6mm);font-size:9pt;line-height:1.36;padding:.8mm 1.6mm}
+.page.tight .wk small,.page.tight .wk .opts,.page.tight .wk .l1{line-height:1.36}
+.page.tight .p-rec{min-height:6.6mm}
+.page.tight .p-cs td{height:6.8mm}
+.page.tight .p-box{min-height:9.2mm}
+
+/* 6 상담 기록 · 7 학부모 리포트로 보낼 문장(리포트의 '선생님 한마디' 글상자와 같은 모양) */
+.p-cs{border-top:var(--top)}
+.p-cs th,.p-cs td{border-right:var(--row);border-bottom:var(--row)}
+.p-cs th:last-child,.p-cs td:last-child{border-right:0}
+.p-cs th:first-child,.p-cs td:first-child{padding-left:.8mm}
+.p-cs td{height:7.8mm;vertical-align:top;line-height:1.45}
+.p-cs .who{display:flex;gap:2mm;font-size:9pt;line-height:1.5}
+.p-box{min-height:10mm;border:.25mm solid var(--wl);border-radius:3mm;padding:1.5mm 3mm;font-size:10pt;line-height:1.5}
+
+@media(max-width:860px){
+ .wrap{padding:0 14px 48px}
+ .brand span{display:none}
+ .paperscroll{overflow-x:auto}.pages{align-items:flex-start}.page{zoom:1}
+}
+@media print{
+ .no-print{display:none!important}
+ body{-webkit-font-smoothing:auto}
+ .wrap{max-width:none;padding:0}
+ .pages{display:block}
+ .page{zoom:1;width:auto;min-height:0;padding:0;border:0}   /* 인쇄에서는 높이를 억지로 채우지 않음: 줄 높이(--rh)가 이미 한 쪽에 맞춰져 있고, 채우게 하면 빈 둘째 쪽이 생김 */
+}
+</style></head>
+<body><div class="wrap">
+<header class="top no-print">
+ <p class="brand"><b>참빛북클럽</b><span>학생 성장 노트 · 인쇄용</span></p>
+ <a class="btn" href="https://claude.ai/artifact/PawVCPpuUX24pj2ikNyuvL" target="_blank" rel="noopener">11월 Monthly Report 보기</a>
+ <button class="btn btn-p" type="button" id="print">인쇄하기</button>
+</header>
+<div class="tools no-print" id="pills" role="group" aria-label="볼 양식 고르기"></div>
+<div class="help no-print" id="help"></div>
+<main id="paper" class="paperscroll"></main>
+</div>
+<script>
+'use strict';
+/* ---------- 기준값: 기획서 5장의 제안값 그대로. 시범 뒤에 여기만 고치면 됩니다 ---------- */
+var RULE={gapDays:7,bookDrop:.25,areaDrop:5,lowScore:60,lowBooks:2,highScore:95,highBooks:5};
+/* ---------- 지도 방향: 기획서의 '필요한 역할' 네 가지를 원장님이 학부모님께 그대로 말할 수 있는 이름으로 바꿈 (was = 기획서 이름)
+   판정 기준과 먼저 볼 차례(상담 → 집중 관리 → 목표·레벨 조정 → 유지)는 기획서와 같음. 이름을 바꾸려면 여기만 고치면 됩니다
+   short = 주마다 적기 표에서 네 칸을 한 줄에 놓으려고 줄인 이름 ---------- */
+var DIR={
+ keep:{name:'유지',short:'유지',was:'관리하기'},
+ lead:{name:'목표·레벨 조정',short:'조정',was:'이끌기'},
+ pull:{name:'집중 관리',short:'집중',was:'당겨주기'},
+ talk:{name:'상담',short:'상담',was:'상담하기'}
+};
+var SCALE=['keep','lead','pull','talk'];   /* 종이에 놓는 차례: 뒤로 갈수록 더 챙겨야 하는 방향 */
+var RESULTS=['좋아짐','그대로','나빠짐'];
+var OBS=['소리 내어 읽기','이야기 이해','문제 푸는 모습','책에 대한 마음','읽는 때와 곳','아이가 한 말'];
+var GOOD_PICK=['막힘없이','스스로 말함','차분히 풂','더 읽고 싶어 함'];   /* 관찰 가운데 '잘하는 점'에 올릴 모습 */
+var AREA_KO={'Word Match':'단어와 뜻을 이어요','Word Choice':'문장에 맞는 단어를 골라요','Fill in the Blank':'문장의 빈칸에 들어갈 단어를 써요','Sentence Order':'이야기 순서대로 문장을 놓아요','Comprehension':'이야기 내용을 묻는 문제를 풀어요'};   /* 11월 Monthly Report의 Learning 분석과 같은 이름 · 설명 */
+var AREAS=Object.keys(AREA_KO);
+
+/* ---------- 작성 예시 ----------
+   hy · sj = 11월 Monthly Report의 예시 학생(김하윤 · 박서진)과 같은 숫자: 읽은 책 · 지난달 · Learning 분석 점수 · 읽은 날 · 녹음한 책을 리포트에서 그대로 옮김.
+             이달 목표 · 관찰 · 까닭 · 할 일 · 보낼 문장은 리포트에 없는 칸이라 리포트 내용에 맞춰 지어낸 글
+   A · C   = 시안 버전2 · 3과 같은 지어낸 값(목표·레벨 조정, 상담의 예시). 실제 학생의 기록이 아닙니다 */
+var YEAR=2026, MONTH=11, PREV='10월', DATA_DATE='2026-12-02';   /* 예시를 적은 달과 견주는 달, 적은 날 */
+function fromCal(o){var d={};Object.keys(o).forEach(function(k){var a=[],i;for(i=0;i<o[k];i++) a.push('');if(a.length) d[k]=a});return d}   /* 리포트의 '날짜: 그날 읽은 권수'를 이 파일의 읽은 날로 */
+var S={
+hy:{name:'김하윤',cls:'Sky반',fromReport:true,level:'G2-B',goal:'한 달에 30권 읽기',prevBooks:29,
+ areas:[['Word Match',98,97],['Word Choice',96,95],['Fill in the Blank',92,90],['Sentence Order',85,80],['Comprehension',88,86]],
+ recent:[92,93,94,93,90],
+ days:fromCal({2:1,3:2,4:1,5:2,6:1,7:1,8:1,9:1,10:2,12:2,13:1,17:3,18:1,19:2,20:1,22:1,23:1,24:2,25:1,26:2,27:1,28:1,30:1}),
+ rec:{n:6,title:'How Does the Weather Change',date:'2026-11-30'},
+ obs:[{date:'2026-11-24',item:'책에 대한 마음',pick:'더 읽고 싶어 함',text:'날씨와 계절이 나오는 지식책을 스스로 골라 읽었다.'},{date:'2026-11-30',item:'소리 내어 읽기',pick:'',text:'녹음에서 canoe를 canyon처럼 읽었다.'}],
+ why:[{date:'2026-11-30',fact:'학습 단어 10개 중 9개 확인',obs:'11월 30일 관찰',text:'처음 본 단어라 아는 단어의 소리로 읽은 것 같다.'}],
+ acts:[{date:'2026-12-01',role:'keep',text:'다음 녹음 전에 canoe 소리를 먼저 듣고 따라 읽기',due:'2026-12-08'}],
+ talks:[],report:'11월에 32권을 읽어 지금까지 300권을 넘었어요. 새로 만난 단어 canoe는 “커-누” 하고 같이 말해 보세요.'},
+A:{name:'학생 A',cls:'○○반',level:'G2-B',goal:'이야기책과 지식책을 번갈아 읽기',prevBooks:23,
+ areas:[['Word Match',98,97],['Word Choice',97,95],['Fill in the Blank',96,94],['Sentence Order',95,92],['Comprehension',96,93]],
+ recent:[96,95,97,96,98],
+ days:{1:['Blue'],2:['Yellow'],3:['Green'],4:['Brave'],6:['Pick It Up'],7:['Hamster Hunt','Acorn Grows Up'],9:['Tuesday'],10:['October'],11:['Magnet Magic'],13:['I Use Tools'],14:['All Together'],16:['Jack and Jill'],17:['Working Together','Parts of a Whole'],18:['Looking down'],20:['Saturday'],21:['Home sweet home'],23:['The Missing Bike'],24:['We All Like It'],25:['What Time Is It?'],27:['Days of the week'],28:['My Day with Rocks'],30:['Graphs For Everything']},
+ rec:{n:5,title:'My Day with Rocks',date:'2026-11-28'},
+ obs:[{date:'2026-12-01',item:'책에 대한 마음',pick:'더 읽고 싶어 함',text:'돌과 화석이 나오는 책을 더 찾아 달라고 했다.'},{date:'2026-11-25',item:'이야기 이해',pick:'스스로 말함',text:'묻기 전에 줄거리를 처음부터 끝까지 말했다.'}],
+ why:[{date:'2026-12-01',fact:'최근 다섯 권의 평균 96점',obs:'12월 1일 관찰',text:'지금 레벨이 쉬워져서 더 새로운 이야기를 찾는 것 같다.'}],
+ acts:[{date:'2026-12-01',role:'lead',text:'G2-C 책을 한 권 함께 읽고 레벨을 올릴지 정하기',due:'2026-12-09'},{date:'2026-11-11',role:'lead',text:'지식책 두 권을 함께 고르기',due:'2026-11-25',result:'좋아짐',note:'스스로 지식책을 골라 읽었다.'}],
+ talks:[],report:'돌과 화석 이야기에 푹 빠졌어요. 집에서도 기억나는 장면을 물어봐 주세요.'},
+sj:{name:'박서진',cls:'Moon반',fromReport:true,level:'G1-C',goal:'일주일에 4권 읽기',prevBooks:19,
+ areas:[['Word Match',92,95],['Word Choice',88,87],['Fill in the Blank',80,84],['Sentence Order',70,76],['Comprehension',75,78]],
+ recent:[79,84,81,83,85],
+ days:fromCal({6:1,7:2,8:1,12:1,14:2,15:1,18:1,21:2,22:1,26:1,28:1}),
+ rec:{n:3,title:'A Gift for Ava',date:'2026-11-26'},
+ obs:[{date:'2026-11-12',item:'소리 내어 읽기',pick:'막힘없이',text:'짧은 문장은 멈추지 않고 끝까지 읽었다.'},{date:'2026-11-26',item:'문제 푸는 모습',pick:'',text:'Sentence Order에서 가운데 문장의 순서를 자주 바꿔 놓았다.'}],
+ why:[{date:'2026-11-26',fact:'Sentence Order 지난달 대비 ▼6',obs:'11월 26일 관찰',text:'읽는 날이 띄엄띄엄해서 이야기 흐름을 놓치는 것 같다.'}],
+ acts:[{date:'2026-12-01',role:'pull',text:'평일에 한 권씩 읽고, 틀린 순서 문제를 한 번 더 풀기',due:'2026-12-08'}],
+ talks:[],report:'평일 저녁 10분, 책 한 권을 한 문장씩 번갈아 소리 내어 읽어 주세요.'},
+C:{name:'학생 C',cls:'○○반',level:'G1-B',goal:'끝까지 읽은 책 한 권 소개하기',prevBooks:11,
+ areas:[['Word Match',90,91],['Word Choice',84,85],['Fill in the Blank',81,82],['Sentence Order',78,79],['Comprehension',72,79]],
+ recent:[79,83,80,84,78],
+ days:{3:['Blue'],5:['Yellow'],10:['Green'],12:['Brave'],17:['Tuesday'],18:['October']},
+ rec:null,
+ obs:[{date:'2026-12-02',item:'아이가 한 말',pick:'',text:'“요즘은 학원 끝나고 집에 가면 너무 늦어요.”'},{date:'2026-11-27',item:'책에 대한 마음',pick:'피함',text:'책을 고르지 못하고 한참 화면만 넘겼다.'}],
+ why:[{date:'2026-12-02',fact:'마지막으로 읽은 지 14일',obs:'12월 2일 관찰',text:'집에 가는 시간이 늦어져 읽을 때를 놓치는 것 같다.'}],
+ acts:[{date:'2026-12-02',role:'talk',text:'학생과 5분 이야기하고 읽을 시간을 함께 정하기',due:'2026-12-09'},{date:'2026-11-20',role:'pull',text:'이번 주 권수를 2권으로 줄이고 첫 권을 함께 읽기',due:'2026-11-27',result:'그대로',note:'함께 읽은 날 뒤로 읽은 기록이 없다.'}],
+ talks:[{date:'2026-12-02',who:'학생',text:'수업이 끝나면 바로 다음 학원에 간다고 했다.',promise:'수업 시작 전 10분에 한 권 읽기',due:'2026-12-09'}],report:''}
+};
+var ORDER=['hy','A','sj','C'];
+var MODES=[['blank','빈 양식'],['auto','자동 채움'],['full','작성 예시']];
+/* 자동 채움: 학습 기록(LMS)에서 올 수 있는 값만 남기고, 선생님이 적는 것(이달 목표 · 관찰 · 까닭 · 할 일 · 상담 · 보낼 문장)은 비움 */
+function autoOf(s){return Object.assign({},s,{auto:true,goal:'',obs:[],why:[],acts:[],talks:[],report:''})}
+/* 자동 채움에서는 선생님이 적은 것으로만 알 수 있는 두 가지(start = 목표 없음, talk = 집중 관리 뒤 결과)를 따지지 않음 */
+function checksOf(s){var c=checks(s);if(s.auto){c.start=false;c.talk=false}return c}   /* 위 막대에 놓는 차례 = 지도 방향 차례(유지 → 목표·레벨 조정 → 집중 관리 → 상담) */
+var NOW=new Date();
+var V={mode:'blank',stu:'sj',ym:NOW.getFullYear()+'-'+('0'+(NOW.getMonth()+1)).slice(-2)};   /* mode: blank(빈 양식) · auto(자동 채움) · full(작성 예시), stu: 예시 학생(hy · A · sj · C), ym: 빈 양식 달력의 달 */
+
+/* ---------- 도움 함수 ---------- */
+function $(id){return document.getElementById(id)}
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toDate(s){var p=s.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])}
+function md(s){var d=toDate(s);return (d.getMonth()+1)+'월 '+d.getDate()+'일'}
+function slash(d){var p=d.split('-');return (+p[1])+'/'+(+p[2])}
+function gap(a,b){return Math.round((toDate(b)-toDate(a))/864e5)}
+function avg(a){return a.reduce(function(x,y){return x+y},0)/a.length}
+function dayStr(d){return YEAR+'-'+('0'+MONTH).slice(-2)+'-'+('0'+d).slice(-2)}
+function monthLen(y,m){return new Date(y,m,0).getDate()}
+function count(s){return Object.keys(s.days).reduce(function(n,d){return n+s.days[d].length},0)}
+function readDays(s){return Object.keys(s.days).length}
+function lastRead(s){return dayStr(Math.max.apply(null,Object.keys(s.days).map(Number)))}
+function byDrop(s){return s.areas.slice().sort(function(a,b){return (a[1]-a[2])-(b[1]-b[2])})}
+function areaAvg(s,k){return Math.round(avg(s.areas.map(function(a){return a[k]})))}
+function weekOf(d){return Math.max(1,Math.floor((gap(dayStr(1),d)+toDate(dayStr(1)).getDay())/7)+1)}   /* 일요일부터 한 주 */
+
+/* ---------- 살펴볼 점 판정: 기획서 5장의 표 (버전2 · 3과 같은 RULE) ---------- */
+function checks(s){
+ var n=count(s),done=s.acts.filter(function(a){return a.result})[0],five=avg(s.recent.slice(-RULE.highBooks));
+ return {gap:gap(lastRead(s),DATA_DATE)>RULE.gapDays,books:(s.prevBooks-n)/s.prevBooks>RULE.bookDrop,
+  area:s.areas.some(function(a){return a[2]-a[1]>RULE.areaDrop}),start:!s.goal,
+  low:s.recent.slice(-RULE.lowBooks).every(function(x){return x<RULE.lowScore}),high:five>=RULE.highScore,
+  talk:!!(done&&done.role==='pull'&&done.result!=='좋아짐'),five:Math.round(five),
+  gapDays:gap(lastRead(s),DATA_DATE),bookText:s.prevBooks+'→'+n+'권',drop:byDrop(s)[0],done:done&&done.result};
+}
+function direction(c){return c.talk?'talk':c.gap||c.books||c.area?'pull':c.start||c.low||c.high?'lead':'keep'}   /* 여러 개면 상담 → 집중 관리 → 목표·레벨 조정, 없으면 유지 */
+/* 잘하는 점: 상담을 여는 말. 관찰한 좋은 모습 → 좋아진 결과 → 점수 순서 */
+function strengths(s){
+ var out=[],n=count(s),good=s.acts.filter(function(a){return a.result==='좋아짐'})[0],top=s.areas.slice().sort(function(a,b){return b[1]-a[1]})[0];
+ s.obs.filter(function(o){return GOOD_PICK.indexOf(o.pick)>=0}).slice(0,1).forEach(function(o){out.push(o.pick+' · '+o.text)});
+ if(good) out.push('‘'+DIR[good.role].name+'’ 뒤에 좋아졌어요 · '+good.note);
+ if(s.areas.every(function(a){return a[1]>a[2]})) out.push('다섯 학습의 점수가 모두 올랐어요');
+ out.push(top[0]+' '+top[1]+'점 · 다섯 학습 가운데 가장 높아요');
+ if(n>s.prevBooks) out.push('읽은 책 '+n+'권 · '+PREV+'보다 '+(n-s.prevBooks)+'권 늘었어요');
+ return out;
+}
+/* 한 줄 = 본 것 → 그렇게 본 까닭 → 할 일 → 결과. 까닭은 근거로 든 관찰에, 할 일은 며칠 안에 적은 까닭에 붙입니다 */
+var LINK_DAYS=7;
+function entries(s){
+ var rows=s.obs.map(function(o){return {date:o.date,obs:o}});
+ s.why.slice().reverse().forEach(function(w){
+  var r=rows.filter(function(x){return x.obs&&!x.why&&md(x.date)+' 관찰'===w.obs})[0]||rows.filter(function(x){return !x.why&&x.date===w.date})[0];
+  if(r) r.why=w; else rows.push({date:w.date,why:w});
+ });
+ s.acts.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0}).forEach(function(a){
+  var r=rows.filter(function(x){return x.why&&!x.act&&x.date<=a.date&&gap(x.date,a.date)<=LINK_DAYS}).pop();
+  if(r) r.act=a; else rows.push({date:a.date,act:a});
+ });
+ return rows.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
+}
+
+/* ---------- 종이 그리기: s가 없으면 빈 양식 ---------- */
+var PAPER={spare:6};   /* 줄 높이를 잡을 때 종이 아래에 남겨 두는 틈(mm). 3이면 적힌 예시가 인쇄에서 둘째 쪽으로 넘어가고 5부터 한 쪽에 들어감(Edge 인쇄로 확인) */
+var TAB='<span class="tab-bg" aria-hidden="true"><svg viewBox="0 0 171 110" preserveAspectRatio="none"><path d="M0 0H1A38 38 0 0 1 28.1 11.5L99.75 85.4A70.7 70.7 0 0 0 150.6 107H171V110H0Z"/></svg></span>';   /* 리포트 폴더 탭의 굽은 어깨와 같은 그림 */
+function ink(v){return v===''||v==null?'':'<span class="ink">'+esc(v)+'</span>'}
+function line(cls,v){return '<span class="ln'+(cls?' '+cls:'')+'">'+ink(v)+'</span>'}
+function cb(on){return '<i class="cb'+(on?' on':'')+'"></i>'}
+function opt(on,label,dim){return '<span class="opt'+(on?' on':dim?' dim':'')+'">'+cb(on)+label+'</span>'}
+function chk(on,label,extra,cls,dim){var c=[cls,on?'on':dim?'dim':''].filter(Boolean).join(' ');return '<p'+(c?' class="'+c+'"':'')+'>'+cb(on)+'<span>'+label+(on&&extra?' '+ink('('+extra+')'):'')+'</span></p>'}
+function ph(n,t,small,right){return '<h2><span class="no">'+n+'</span>'+t+(small?'<small>'+small+'</small>':'')+(right?'<small class="r">'+right+'</small>':'')+'</h2>'}
+function pCal(y,m,days){
+ var first=new Date(y,m-1,1).getDay(),len=monthLen(y,m),rows=Math.ceil((first+len)/7),i;
+ var h='일월화수목금토'.split('').map(function(x){return '<span class="h">'+x+'</span>'}).join('');
+ for(i=0;i<rows*7;i++){
+  var d=i-first+1,b=days&&days[d]?days[d].length:0;
+  h+=d<1||d>len?'<span class="d x"></span>':'<span class="d'+(b?' on':'')+(b>1?' two':'')+'">'+d+'</span>';
+ }
+ return '<div class="p-cal" style="grid-template-rows:auto repeat('+rows+',1fr)">'+h+'</div>';
+}
+/* 적힌 줄에서는 고르지 않은 칸을 흐리게 */
+function weekRow(w,e){
+ e=e||{};
+ var o=e.obs,y=e.why,a=e.act,r=a&&a.result;
+ return '<tr><td><b>'+w+'주</b>'+(e.date?ink(slash(e.date)):'<span class="dt"><i></i>/<i></i></span>')+'</td>'
+  +'<td>'+(o?'<span class="ink"><small>'+esc(o.item)+(o.pick?' · '+esc(o.pick):'')+'</small>'+esc(o.text)+'</span>':'')+'</td>'
+  +'<td>'+(y?'<span class="ink">'+esc(y.text)+'<small>근거: '+esc(y.fact)+'</small></span>':'')+'</td>'
+  +'<td><span class="opts">'+SCALE.map(function(k){return opt(!!a&&a.role===k,DIR[k].short,!!a&&a.role!==k)}).join('')+'</span>'+(a?'<span class="wr">'+ink(a.text)+'</span>':'')+'</td>'
+  +'<td><span class="l1"><span>확인일 '+(a?ink(slash(a.due)):'<span class="ln xs"></span>/<span class="ln xs"></span>')+'</span><span>적은 시간 <span class="ln xs"></span>분</span></span>'
+  +'<span class="opts">'+RESULTS.map(function(x){return opt(r===x,x,!!r&&r!==x)}).join('')+'</span>'+(a&&a.note?'<span class="wr">'+ink(a.note)+'</span>':'')+'</td></tr>';
+}
+function weekRows(s){
+ var list=s?entries(s):[],last=Math.max.apply(null,[5].concat(list.map(function(e){return weekOf(e.date)}))),out=[],w;
+ for(w=1;w<=last;w++){
+  var here=list.filter(function(e){return weekOf(e.date)===w});
+  if(here.length) here.forEach(function(e){out.push(weekRow(w,e))}); else out.push(weekRow(w));
+ }
+ return out;
+}
+function paperPage(s,y,m){
+ var auto=!!(s&&s.auto),c=s?checksOf(s):{},dir=s?direction(c):'',good=s?strengths(s):[];
+ var dn=s?count(s)-s.prevBooks:0,vs=s?(dn>0?'▲'+dn:dn<0?'▼'+(-dn):'0'):'';   /* 리포트에 보이는 모양 그대로: 지난달 권수가 아니라 '지난달 대비 ▲▼' */
+ function kp(l,v,u,sub){return '<div><b>'+l+'</b><span class="big"><span class="n">'+ink(v)+'</span>'+u+'</span><p class="sub">'+sub+'</p></div>'}
+ function row(k,body){return '<div class="r'+(dir?(dir===k?' on':auto?'':' off'):'')+'"><div class="dr">'+cb(dir===k)+'<span class="nm">'+DIR[k].name+'</span></div><div class="ev">'+body+'</div></div>'}
+ var sc=AREAS.map(function(name){
+  var x=s&&s.areas.filter(function(q){return q[0]===name})[0],d=x?x[1]-x[2]:0;
+  return '<tr><td>'+name+'<small>'+AREA_KO[name]+'</small></td><td>'+(x?ink(x[1]):'')+'</td><td>'+(x?'<span class="ink'+(-d>RULE.areaDrop?' ring':'')+'">'+(d<0?'▼'+(-d):d>0?'▲'+d:'–')+'</span>':'')+'</td></tr>';
+ }).join('');
+ var talks=s?s.talks.slice(0,2):[],tr='',i;
+ for(i=0;i<2;i++){
+  var t=talks[i];
+  tr+=t?'<tr><td>'+ink(slash(t.date))+'</td><td><span class="who">'+opt(t.who==='학생','학생',t.who!=='학생')+opt(t.who==='학부모','학부모',t.who!=='학부모')+'</span></td><td>'+ink(t.text)+'</td><td>'+ink(t.promise)+'</td><td>'+(t.due?ink(slash(t.due)):'')+'</td></tr>'
+   :'<tr><td></td><td><span class="who">'+opt(false,'학생')+opt(false,'학부모')+'</span></td><td></td><td></td><td></td></tr>';
+ }
+ return '<section class="page"><header class="p-hd">'+TAB
+ +'<div class="hd-l"><h1>학생 성장 노트</h1></div>'
+ +'<div class="hd-r"><span class="f">이름<span class="ln">'+ink(s&&s.name)+'</span></span><span class="f">반<span class="ln c">'+ink(s&&s.cls)+'</span></span></div>'
+ +'<p class="meta"><span><b>'+y+'</b>년 <b>'+m+'</b>월</span><span>참빛북클럽</span><em>'+(auto?'①~④는 '+md(DATA_DATE)+' 기준 학습 기록으로 채운 값이에요 · 이달 목표와 ⑤⑥⑦만 적어요':'①②는 같은 달 Monthly Report 숫자 그대로 · 읽은 날과 ③은 리포트 ‘읽은 책’ 표를 보고 적어요')+'</em></p></header>'
+ +'<div class="p-info"><span class="lb">책 레벨</span><span class="v">'+ink(s&&s.level)+'</span><span class="lb sep">담당 선생님</span><span class="v"></span><span class="lb sep">이달 목표</span><span class="v">'+ink(s&&s.goal)+'</span>'
+ +'<span class="lb">잘하는 점</span><span class="v wide"><span>'+ink(good[0])+'</span><small>상담 때 먼저 전해요</small></span></div>'
+ +'<div class="p-top"><div>'+ph(1,'이번 달 요약')+'<div class="p-kpi">'+kp('읽은 책',s&&count(s),'권','지난달 대비 '+line('s',vs)+' 권')+kp('읽은 날',s&&readDays(s),'일','마지막으로 읽은 날 '+line('s',s&&slash(lastRead(s))))
+ +kp('학습 평균',s&&areaAvg(s,1),'점','② 다섯 학습의 평균')+kp('녹음한 책',s&&(s.rec?s.rec.n:0),'권','가장 최근 '+line('s',s&&s.rec&&slash(s.rec.date)))+'</div></div>'
+ +'<div>'+ph(2,'Learning 분석',s?'<i class="lg pill two"></i>5점 넘게 내려감':'5점 넘게 내려간 칸에 ○')+'<table class="p-sc"><thead><tr><th style="width:56%">학습</th><th style="width:22%"><i class="dot"></i>이번 달</th><th>지난달 대비</th></tr></thead><tbody>'+sc+'</tbody></table></div>'
+ +'<div>'+ph(3,'읽은 날',s?'<i class="lg"></i>읽은 날<i class="lg two"></i>두 권 이상':'읽은 날 ○ · 두 권 이상 ◎')+pCal(y,m,s&&s.days)+'</div></div>'
+ +ph(4,'살펴볼 점과 지도 방향',auto?'숫자로 알 수 있는 칸은 미리 ✓ 했어요 · 진한 ○ 두 칸만 보고 ✓ 하세요':'해당하는 것에 ✓ 하면, ✓가 있는 줄이 이번 달 지도 방향이에요','여러 줄이면 가장 아래 줄')
+ +'<div class="p-mx">'+row('keep','<p class="none">아래 살펴볼 점에 ✓가 하나도 없을 때</p>')
+ +row('lead',chk(c.start,'새로 왔거나 새 달이 시작됨')+chk(c.low,'최근 두 권이 모두 60점 아래','','',auto)+chk(c.high,'최근 다섯 권의 평균이 95점 이상',c.five+'점','',auto))
+ +row('pull',chk(c.gap,'7일 넘게 읽은 기록이 없음',c.gapDays+'일','',auto)+chk(c.books,'권수가 4분의 1 넘게 줄었음',c.bookText,'',auto)+chk(c.area,'한 학습이 5점 넘게 내려감',c.drop&&c.drop[0]+' ▼'+(c.drop[2]-c.drop[1]),'',auto))
+ +row('talk',chk(c.talk,DIR.pull.name+' 후에도 나아지지 않음',c.done,'full'))+'</div>'
+ +ph(5,'주마다 적기','볼 것 &nbsp;'+OBS.join(' · '),'본 것이 없는 주는 비워 두세요')
+ +'<table class="wk"><thead><tr><th>날짜</th><th>본 것 · 들은 것</th><th>그렇게 본 까닭</th><th>지도 방향과 할 일 하나</th><th>확인일과 결과</th></tr></thead><tbody>'+weekRows(s).join('')+'</tbody></table>'
+ +'<p class="p-rec"><b>녹음 들은 것</b><span class="f">책 '+line('',s&&s.rec&&s.rec.title)+'</span><span>녹음한 날 '+line('m',s&&s.rec&&slash(s.rec.date))+'</span><span>들은 날 '+line('m')+'</span><small>1개월 뒤 자동으로 지워져요</small></p>'
+ +ph(6,'상담 기록','말하는 순서 &nbsp;잘하는 점 → 살펴볼 점 → 학원에서 할 일 → 가정에 부탁드릴 일')+'<table class="p-cs"><thead><tr><th style="width:8%">날짜</th><th style="width:17%">누구와</th><th>나눈 이야기</th><th style="width:28%">약속</th><th style="width:9%">확인일</th></tr></thead><tbody>'+tr+'</tbody></table>'
+ +ph(7,'학부모 리포트로 보낼 문장','Monthly Report의 ‘선생님 한마디’ 칸에 그대로 넣어요','이 글만 학부모님께 보여요 · 300자까지')+'<div class="p-box">'+ink(s&&s.report)+'</div></section>';
+}
+/* 한 쪽에 맞추기: 남는 높이는 주마다 적기 표가 알아서 채웁니다(CSS). 여기서는 ① 한 쪽이 빠듯하면 촘촘한 모양으로 바꾸고 ② 남는 높이를 낮은 줄부터 채워 줄 높이를 고르게 합니다 */
+function fitPaper(){
+ var pg=document.querySelector('#paper .page'),tb=pg&&pg.querySelector('.wk');
+ if(!tb) return;
+ pg.style.zoom='1';   /* 인쇄와 같은 배율로 잼 (화면에서는 1.12배로 키워 보여 주므로) */
+ var probe=document.createElement('i');
+ probe.style.cssText='position:absolute;visibility:hidden;height:100mm';
+ pg.appendChild(probe);var mm=probe.getBoundingClientRect().height/100;pg.removeChild(probe);
+ var first=[].slice.call(tb.querySelectorAll('td:first-child')),hs,room;
+ function measure(){   /* 줄을 가장 낮게 했을 때 각 줄의 높이와 종이에 남는 높이 */
+  hs=first.map(function(td){return td.getBoundingClientRect().height/mm});
+  room=297-PAPER.spare-pg.getBoundingClientRect().height/mm;
+ }
+ pg.classList.remove('tight');tb.style.removeProperty('--rh');
+ pg.style.minHeight='0';
+ measure();
+ if(room<0){pg.classList.add('tight');measure()}
+ pg.style.minHeight='';pg.style.zoom='';
+ if(room<=0) return;
+ var s=hs.slice().sort(function(a,b){return a-b}),rh=s[0],i,up;
+ for(i=1;i<=s.length&&room>0;i++){
+  up=Math.min(room/i,(i<s.length?s[i]:Infinity)-rh);
+  rh+=up;room-=up*i;
+ }
+ tb.style.setProperty('--rh',(Math.floor(rh*10)/10)+'mm');
+}
+
+/* ---------- 화면 ---------- */
+function ymText(){var p=V.ym.split('-');return p[0]+'년 '+(+p[1])+'월'}
+function pills(){
+ var seg='<span class="seg" role="group" aria-label="양식 종류">'+MODES.map(function(x){return '<button type="button" data-mode="'+x[0]+'" aria-pressed="'+(V.mode===x[0])+'">'+x[1]+'</button>'}).join('')+'</span>';
+ if(V.mode==='blank') return seg;
+ return seg+ORDER.map(function(k){var s=V.mode==='auto'?autoOf(S[k]):S[k];return '<button type="button" class="pill" data-stu="'+k+'" aria-pressed="'+(V.stu===k)+'">'+esc(s.name)+'<small>'+DIR[direction(checksOf(s))].name+'</small></button>'}).join('');
+}
+function help(){
+ var tip='<span>A4 세로 한 쪽이에요. 인쇄 창에서 배율은 100%, 여백은 기본값으로 두세요.</span>',guide='<details class="guide"><summary>Monthly Report에서 옮겨 적는 곳</summary><ul>'
+  +'<li><b>① 읽은 책 · 지난달 대비 · 학습 평균 · 녹음한 책</b> 리포트 맨 위 ‘이번 달 요약’에 있는 숫자 그대로</li>'
+  +'<li><b>② 이번 달 · 지난달 대비</b> 리포트 ‘Learning 분석’의 점수와 ▲▼ 숫자 그대로</li>'
+  +'<li><b>③ 읽은 날</b> 리포트 맨 아래 ‘읽은 책’ 표의 읽은 날을 보고 ○. 다 치고 나서 ○ 수를 ①의 읽은 날에 적어요</li>'
+  +'<li><b>마지막으로 읽은 날 · 가장 최근 녹음</b> 같은 표의 맨 윗줄 날짜, 녹음은 녹음 표시가 있는 맨 윗줄</li>'
+  +'<li><b>⑦ 보낼 문장</b> 리포트 선생님 화면의 ‘선생님 한마디’ 칸에 그대로 (300자까지)</li></ul></details>';
+ if(V.mode==='blank') return '<span class="step"><button type="button" class="ib" data-step="-1" aria-label="앞 달">‹</button><b>'+ymText()+'</b><button type="button" class="ib" data-step="1" aria-label="다음 달">›</button></span><span>달력에 찍힐 달을 고르세요.</span>'+tip+guide;
+ var s=S[V.stu];
+ if(V.mode==='auto') return '<span>학습 기록에서 숫자 · 읽은 날 · 살펴볼 점이 <b class="legend">미리 채워져 나오는 모습</b>이에요('+esc(s.name)+', 예시 값). 선생님은 이달 목표와 ⑤⑥⑦, ④의 진한 ○ 두 칸만 적어요. 실제로 쓰려면 LMS 연결 개발이 필요해요.</span>'+tip;
+ return '<span>'+(s.fromReport?MONTH+'월 Monthly Report의 예시 학생 '+esc(s.name)+'과 같은 숫자예요.':esc(s.name)+'의 '+MONTH+'월 기록을 옮겨 적은 예시예요(지어낸 값).')+' <b class="legend">진한 글씨와 주황 표시</b>가 손으로 적는 부분이에요.</span>'+tip+guide;
+}
+function draw(){
+ var s=V.mode==='blank'?null:V.mode==='auto'?autoOf(S[V.stu]):S[V.stu],ym=s?[YEAR,MONTH]:V.ym.split('-').map(Number);
+ $('pills').innerHTML=pills();$('help').innerHTML=help();
+ $('paper').innerHTML='<div class="pages">'+paperPage(s,ym[0],ym[1])+'</div>';
+ fitPaper();
+}
+function go(o){V=Object.assign({},V,o);draw()}
+document.addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b) return;
+ var d=b.dataset;
+ if(b.id==='print') window.print();
+ else if(d.mode) go({mode:d.mode});
+ else if(d.stu) go({stu:d.stu});
+ else if(d.step){var p=V.ym.split('-').map(Number),x=new Date(p[0],p[1]-1+(+d.step),1);go({ym:x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)})}
+});
+window.addEventListener('beforeprint',fitPaper);
+/* 주소 끝에 #hy · #A · #sj · #C(작성 예시), #auto-hy · #auto-sj …(자동 채움), #2027-01(그 달의 빈 양식)을 붙이면 그 양식으로 바로 열립니다 */
+(function(){
+ var h=decodeURIComponent(location.hash.slice(1));
+ var a=/^auto(?:-(.+))?$/.exec(h);
+ if(a){V.mode='auto';if(S[a[1]]) V.stu=a[1]}
+ else if(S[h]){V.mode='full';V.stu=h}
+ else if(/^\d{4}-(0[1-9]|1[0-2])$/.test(h)) V.ym=h;
+})();
+draw();
+/* 글꼴이 늦게 오면 줄 높이가 달라지므로 한 번 더 맞춥니다 */
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitPaper);
+</script>
+</body></html>
